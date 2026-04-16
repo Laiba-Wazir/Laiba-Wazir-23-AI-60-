@@ -1,0 +1,192 @@
+================================================================================
+  WORKSPACE MANAGER v1.0 — SAMPLE OUTPUT / DEMO RUN
+  All 4 options demonstrated with realistic terminal output
+================================================================================
+
+────────────────────────────────────────────────────────────────────────────────
+OPTION 1 — Create New User Workspace
+────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║         USER WORKSPACE MANAGER  v1.0            ║
+║         Shared Lab Machine Administration        ║
+╚══════════════════════════════════════════════════╝
+
+  Main Menu
+  ──────────────────────────────────────────────
+  1.  Create new user workspace
+  2.  Set disk quota for workspace
+  3.  Search for file by name/extension
+  4.  Archive inactive workspaces
+  5.  Exit
+  ──────────────────────────────────────────────
+  Enter choice [1-5]: 1
+
+── Create New User Workspace ──────────────────────
+  Enter username: alice
+
+  Creating workspace at /home/lab_users/alice ...
+  ✓ Ownership set to alice:alice
+  ✓ Permissions applied (700 on docs/code, 770 on shared)
+  ✓ Workspace created successfully:
+       /home/lab_users/alice/
+         ├── docs/
+         ├── code/
+         └── shared/
+
+  Press Enter to return to menu...
+
+  [Second run — invalid username]
+  Enter username: bad user!
+  ✗ Invalid username. Use letters, numbers, underscores only.
+
+  [Third run — duplicate workspace]
+  Enter username: alice
+  ⚠ Workspace for 'alice' already exists at /home/lab_users/alice
+
+
+────────────────────────────────────────────────────────────────────────────────
+OPTION 2 — Disk Quota Check
+────────────────────────────────────────────────────────────────────────────────
+
+── Disk Quota Check ───────────────────────────────
+  Enter username: alice
+
+  User       : alice
+  Workspace  : /home/lab_users/alice
+  Used       : 34MB  (34.00 MB)
+  Quota Limit: 100 MB
+
+  ✓ Within quota. 34% used — 66.00 MB remaining.
+
+  ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─
+
+  [Over-quota example]
+  Enter username: bob
+
+  User       : bob
+  Workspace  : /home/lab_users/bob
+  Used       : 157MB  (157.00 MB)
+  Quota Limit: 100 MB
+
+  ⚠  QUOTA WARNING!
+  Workspace is 57% over the 100 MB limit.
+  Action required: remove unneeded files or request a quota increase.
+
+  ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─
+
+  [Non-existent workspace]
+  Enter username: ghost
+  ✗ Workspace '/home/lab_users/ghost' does not exist.
+
+
+────────────────────────────────────────────────────────────────────────────────
+OPTION 3 — Search Files by Name / Extension
+────────────────────────────────────────────────────────────────────────────────
+
+── Search Files in All Workspaces ─────────────────
+  Enter filename or extension (e.g. report.txt or *.py): *.py
+
+  Searching in /home/lab_users for: *.py
+
+  /home/lab_users/alice/code/analysis.py        Size:  12KB  Modified: 2025-03-10 14:22:05
+  /home/lab_users/alice/code/utils.py           Size:   4KB  Modified: 2025-03-15 09:45:31
+  /home/lab_users/bob/code/model_train.py       Size:  88KB  Modified: 2024-12-02 16:10:00
+  /home/lab_users/carol/code/pipeline.py        Size:  31KB  Modified: 2025-01-20 11:03:44
+
+  ✓ Found 4 file(s).
+
+  ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─
+
+  [Search by exact filename]
+  Enter filename or extension: report.txt
+
+  Searching in /home/lab_users for: report.txt
+
+  /home/lab_users/alice/docs/report.txt         Size:   2KB  Modified: 2025-04-01 08:55:12
+
+  ✓ Found 1 file(s).
+
+  ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─
+
+  [No results]
+  Enter filename or extension: *.java
+
+  Searching in /home/lab_users for: *.java
+
+  No files matching '*.java' found.
+
+
+────────────────────────────────────────────────────────────────────────────────
+OPTION 4 — Archive Inactive Workspaces (60+ days idle)
+────────────────────────────────────────────────────────────────────────────────
+
+── Archive Inactive Workspaces ────────────────────
+  Scanning for workspaces not modified in 60+ days...
+
+  Found 2 inactive workspace(s):
+
+   • dave    (last modified ~95 days ago)
+   • eve     (last modified ~130 days ago)
+
+  ── Archiving: dave ───────────────────
+  ✓ Archive created: /archives/dave_archive.tar.gz  (48MB)
+  Delete original workspace /home/lab_users/dave? [y/N]: y
+  ✓ Original workspace deleted.
+
+  ── Archiving: eve ────────────────────
+  ✓ Archive created: /archives/eve_archive.tar.gz  (12MB)
+  Delete original workspace /home/lab_users/eve? [y/N]: n
+  ⚠ Original workspace kept.
+
+  ✓ Archive operation complete.
+
+  ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─
+
+  [Nothing inactive]
+  Scanning for workspaces not modified in 60+ days...
+  ✓ No inactive workspaces found (all active within 60 days).
+
+
+────────────────────────────────────────────────────────────────────────────────
+OPTION 5 — Exit
+────────────────────────────────────────────────────────────────────────────────
+
+  Enter choice [1-5]: 5
+
+  Goodbye. Session logged to /tmp/workspace_manager.log
+
+================================================================================
+PERMISSIONS SUMMARY (what the script sets)
+================================================================================
+
+  /home/lab_users/<user>/          chmod 700  → owner rwx, group ---, others ---
+  /home/lab_users/<user>/docs/     chmod 700  → owner only
+  /home/lab_users/<user>/code/     chmod 700  → owner only
+  /home/lab_users/<user>/shared/   chmod 770  → owner + group rwx, others ---
+
+  Admin access: The admin/root account can override any 700 permission.
+  Ownership   : chown <user>:<user> applied when system user exists.
+
+================================================================================
+LOG FILE SAMPLE  (/tmp/workspace_manager.log)
+================================================================================
+
+  [2025-04-16 10:00:01] CREATE OK: workspace '/home/lab_users/alice' created by root
+  [2025-04-16 10:02:14] QUOTA OK: 'alice' using 34.00MB
+  [2025-04-16 10:02:45] QUOTA WARN: 'bob' using 157.00MB (>100MB limit)
+  [2025-04-16 10:05:10] SEARCH: pattern '*.py' → 4 results
+  [2025-04-16 10:07:22] ARCHIVE OK: 'dave' → /archives/dave_archive.tar.gz
+  [2025-04-16 10:07:26] ARCHIVE DELETE: '/home/lab_users/dave' removed
+  [2025-04-16 10:07:34] ARCHIVE OK: 'eve' → /archives/eve_archive.tar.gz
+  [2025-04-16 10:07:37] ARCHIVE KEEP: '/home/lab_users/eve' retained
+  [2025-04-16 10:10:00] EXIT: session ended
+
+================================================================================
+HOW TO RUN
+================================================================================
+
+  chmod +x workspace_manager.sh
+  sudo ./workspace_manager.sh        # sudo required for /home/lab_users & /archives
+
+================================================================================
